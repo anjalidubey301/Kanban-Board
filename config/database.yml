@@ -22,7 +22,9 @@ default: &default
 development:
   <<: *default
   database: kanban_board_development
-
+  host: localhost
+  username: postgres
+  password: postgres
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
   # When left blank, PostgreSQL will use the default role. This is
@@ -56,6 +58,9 @@ development:
 test:
   <<: *default
   database: kanban_board_test
+  host: localhost
+  username: postgres
+  password: postgres
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -77,8 +82,8 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
-production:
-  <<: *default
-  database: kanban_board_production
-  username: kanban_board
-  password: <%= ENV["KANBAN_BOARD_DATABASE_PASSWORD"] %>
+# production:
+#   <<: *default
+#   database: kanban_board_production
+#   username: kanban_board
+#   password: <%= ENV["KANBAN_BOARD_DATABASE_PASSWORD"] %>
