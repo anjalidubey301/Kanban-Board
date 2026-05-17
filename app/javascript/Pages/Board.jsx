@@ -171,7 +171,28 @@ export default function Board({ cards, events }) {
         destination.droppableId
       )
 
-    setAllCards(updatedCards)
+    const sortedCards =
+      [...updatedCards].sort(
+        (a, b) => {
+
+          if (
+            a.column_name ===
+            b.column_name
+          ) {
+
+            return (
+              a.position -
+              b.position
+            )
+          }
+
+          return a.column_name.localeCompare(
+            b.column_name
+          )
+        }
+      )
+
+    setAllCards(sortedCards)
 
     await axios.post(
       "/cards/reorder",
@@ -313,6 +334,7 @@ export default function Board({ cards, events }) {
               ]
 
             if (log) {
+
               loadHistoricalState(
                 log.created_at
               )
@@ -457,7 +479,9 @@ export default function Board({ cards, events }) {
                   key={log.id}
                   className="border-b pb-2 text-sm"
                 >
+
                   {formatLog(log)}
+
                 </div>
               ))
             }

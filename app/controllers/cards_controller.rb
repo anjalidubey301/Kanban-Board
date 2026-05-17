@@ -1,5 +1,5 @@
 class CardsController < ApplicationController
-	
+
   include EventLogger
 
   def create
@@ -15,9 +15,11 @@ class CardsController < ApplicationController
       "created",
       card,
       {
-        title: card.title,
-        description: card.description
-      }
+				title: card.title,
+				description: card.description,
+				column_name: card.column_name,
+				position: card.position
+			}
     )
 
     render json: card
@@ -139,8 +141,8 @@ class CardsController < ApplicationController
           id: event.card_id,
           title: payload["title"],
           description: payload["description"],
-          column_name: "Backlog",
-          position: 1
+          column_name: payload["column_name"],
+          position: payload["position"]
         }
 
       when "updated"

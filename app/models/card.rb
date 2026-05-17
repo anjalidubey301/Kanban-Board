@@ -1,4 +1,5 @@
 class Card < ApplicationRecord
+  acts_as_list scope: :column_name
   validates :title, presence: true
 
   validates :column_name, inclusion: {
