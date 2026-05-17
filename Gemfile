@@ -71,4 +71,3 @@ end
 
 gem "inertia_rails"
 gem "vite_rails"
-gem "acts_as_list"

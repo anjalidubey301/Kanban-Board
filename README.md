@@ -90,7 +90,8 @@ rails db:migrate
 ## 6. Start Application
 
 ```bash
-bin/dev
+yarn build --watch
+rails s
 ```
 
 ---
